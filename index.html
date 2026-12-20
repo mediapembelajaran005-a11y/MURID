@@ -946,9 +946,6 @@
           <div id="finalScoreNumber" style="font-size: 3.2rem; font-weight: 800; color: var(--accent-emerald); margin: 8px 0;">0</div>
           <p id="finalScoreSummary"></p>
           <p id="sendStatusText" class="muted" style="font-size: 0.9rem;">Mengirimkan nilai ke rekap guru...</p>
-          <div class="sim-controls" style="margin-top: 16px;">
-            <button class="btn btn-secondary" onclick="resetQuiz()">Ulangi Asesmen</button>
-          </div>
 
           <div style="margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border-soft); text-align: left;">
             <h3>Daftar Pustaka</h3>
@@ -1124,11 +1121,6 @@
       })
       .then(() => { statusEl.style.color = '#34d399'; statusEl.textContent = 'Nilai berhasil dikirim dan tercatat di rekap guru.'; })
       .catch(() => { statusEl.style.color = '#fbbf24'; statusEl.textContent = 'Terjadi kendala koneksi saat mengirim nilai.'; });
-    }
-
-    function resetQuiz() {
-      document.getElementById('quizResultBox').style.display = 'none';
-      document.getElementById('studentIdentityForm').style.display = 'block';
     }
 
     renderFlashcard();
