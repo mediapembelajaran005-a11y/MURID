@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transisi Morph di PowerPoint - Portal Murid</title>
+  <style>
+    :root {
+      --bg-deep: #060918;
+      --bg-card: #101733;
+      --bg-card-alt: #162047;
+      --accent-cyan: #38bdf8;
+      --accent-indigo: #818cf8;
+      --accent-amber: #fbbf24;
+      --accent-emerald: #34d399;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-soft: rgba(148, 163, 184, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 15%, #172554 0%, #060918 55%, #03050d 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .stars-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 34% 72%, rgba(255,255,255,0.45), transparent),
+        radial-gradient(2px 2px at 68% 24%, rgba(56,189,248,0.55), transparent),
+        radial-gradient(1px 1px at 85% 60%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1.5px 1.5px at 48% 42%, rgba(251,191,36,0.45), transparent);
+      background-size: 320px 320px;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 24px 18px 60px;
+    }
+
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(16, 23, 51, 0.88);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 18px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand-tag {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--accent-cyan);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-logos {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-logo-img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 8px;
+      padding: 2px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .student-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-cyan);
+    }
+
+    .section-view {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .section-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 26px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    h1, h2, h3 { color: #ffffff; line-height: 1.3; }
+    h1 { font-size: 1.95rem; margin-bottom: 10px; }
+    h2 { font-size: 1.45rem; margin-bottom: 14px; color: var(--accent-cyan); }
+    h3 { font-size: 1.12rem; margin-bottom: 10px; color: var(--accent-amber); }
+    p { margin-bottom: 12px; }
+    .muted { color: var(--text-muted); }
+
+    .cover-box {
+      text-align: center;
+      padding: 48px 24px;
+      background: linear-gradient(160deg, #131d47 0%, #0b112b 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .cover-subtitle {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-cyan);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      margin-bottom: 16px;
+    }
+
+    .cover-meta {
+      max-width: 600px;
+      margin: 22px auto 28px;
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(6, 9, 24, 0.55);
+      border: 1px solid var(--border-soft);
+      font-size: 0.94rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 11px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+      color: #060918;
+    }
+    .btn-secondary {
+      background: var(--bg-card-alt);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+    }
+
+    .abcd-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .abcd-item {
+      background: var(--bg-card-alt);
+      border-left: 4px solid var(--accent-cyan);
+      padding: 14px;
+      border-radius: 10px;
+    }
+
+    .abcd-label {
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--accent-amber);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .flow-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .flow-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--bg-card-alt);
+      padding: 12px 14px;
+      border-radius: 10px;
+    }
+
+    .flow-num {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      color: #060918;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.88rem;
+    }
+
+    .stage-menu-vertical {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .stage-btn-vertical {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card-alt);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 12px;
+      padding: 16px 20px;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .stage-btn-vertical:hover {
+      border-color: var(--accent-cyan);
+      background: #1d2b5e;
+      transform: translateX(4px);
+    }
+
+    .stage-title { font-weight: 700; font-size: 1.05rem; color: #ffffff; }
+    .stage-desc { font-size: 0.88rem; color: var(--text-muted); }
+
+    .lecturer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 12px 0 18px;
+    }
+
+    .lecturer-card {
+      background: var(--bg-card-alt);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .lecturer-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+      background: rgba(251, 191, 36, 0.14);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .team-card {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .team-photo {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 10px;
+      border: 2px solid var(--accent-cyan);
+      margin-bottom: 10px;
+      background: #080d22;
+    }
+
+    .team-name {
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .team-nim {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .part-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .part-tab {
+      padding: 9px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card-alt);
+      color: var(--text-muted);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .part-tab.active {
+      background: var(--accent-cyan);
+      color: #060918;
+      border-color: transparent;
+    }
+
+    .part-panel { display: none; }
+    .part-panel.active { display: block; }
+
+    .visual-box {
+      background: #080d22;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 16px 0;
+      text-align: center;
+    }
+
+    .visual-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .step-ol { padding-left: 22px; margin: 12px 0; }
+    .step-ol li { margin-bottom: 8px; }
+
+    .sim-stage {
+      position: relative;
+      width: 100%;
+      max-width: 620px;
+      height: 310px;
+      margin: 16px auto;
+      border-radius: 16px;
+      background: radial-gradient(circle at center, #1e293b 0%, #050814 100%);
+      border: 2px solid rgba(56, 189, 248, 0.4);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sim-slide-badge {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      background: rgba(6, 9, 24, 0.8);
+      border: 1px solid var(--border-soft);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      color: var(--accent-amber);
+      font-weight: 700;
+    }
+
+    .sim-morph-group {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sim-morph-group.slide-2-state {
+      transform: scale(1.32) rotate(90deg);
+    }
+
+    .sim-text-overlay {
+      position: absolute;
+      bottom: 18px;
+      text-align: center;
+      width: 90%;
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .flashcard-wrapper {
+      perspective: 1000px;
+      max-width: 540px;
+      margin: 18px auto;
+    }
+
+    .flashcard {
+      width: 100%;
+      min-height: 260px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s ease;
+      cursor: pointer;
+    }
+
+    .flashcard.flipped { transform: rotateY(180deg); }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: linear-gradient(145deg, #162252, #0d1433);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, #0f293a, #0b162c);
+      border-color: var(--accent-emerald);
+    }
+
+    .fc-symbol {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(56, 189, 248, 0.12);
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 13px 16px;
+      border-radius: 11px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      font-size: 0.96rem;
+      transition: all 0.18s ease;
+    }
+
+    .quiz-option:hover { border-color: var(--accent-cyan); background: #1e2c61; }
+    .quiz-option.selected { border-color: var(--accent-amber); background: rgba(251, 191, 36, 0.16); }
+
+    .input-field {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: #080d22;
+      color: #ffffff;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+    }
+  </style>
+</head>
+<body>
+  <div class="stars-bg"></div>
+
+  <div class="container">
+    <div class="top-header">
+      <div class="brand-tag">
+        <span>TRANSISI <i>MORPH</i> DI POWERPOINT</span>
+      </div>
+      <div class="header-nav">
+        <div class="header-logos" aria-label="Logo Institusi">
+          <img src="LOGO ULM.jpeg" alt="Logo Universitas Lambung Mangkurat" class="header-logo-img" />
+          <img src="LOGO TEKPEN.jpeg" alt="Logo Teknologi Pendidikan" class="header-logo-img" />
+          <img src="LOGO MAN.jpeg" alt="Logo MAN 2 Model Banjarmasin" class="header-logo-img" />
+        </div>
+        <span class="student-badge">Portal Belajar Murid</span>
+      </div>
+    </div>
+
+    <section id="view-cover" class="section-view active">
+      <div class="card cover-box">
+        <div class="cover-subtitle">MEDIA PEMBELAJARAN INTERAKTIF PERKANTORAN</div>
+        <h1>Transisi <i>Morph</i> di PowerPoint</h1>
+        <p class="muted" style="max-width: 620px; margin: 0 auto;">
+          Panduan visual membuat animasi kelopak bunga berputar dan transisi logo yang halus menggunakan fitur <i>Merge Shapes</i> serta <i>Morph</i> di Microsoft PowerPoint.
+        </p>
+
+        <div class="cover-meta">
+          <div><strong>Mata Pelajaran:</strong> Perkantoran</div>
+          <div><strong>Topik Utama:</strong> Animasi Objek dan Transisi <i>Morph</i></div>
+        </div>
+
+        <button class="btn btn-primary" onclick="showView('view-intro')">
+          Masuk ke Tujuan Pembelajaran dan Pengantar
+        </button>
+      </div>
+    </section>
+
+    <section id="view-intro" class="section-view">
+      <div class="card">
+        <h2>Kata Pengantar</h2>
+        <p>
+          Puji syukur ke hadirat Tuhan Yang Maha Esa atas tersusunnya media pembelajaran interaktif mengenai Transisi <i>Morph</i> di PowerPoint ini. Media ini dirancang untuk membantu peserta didik memahami teknik pembuatan animasi presentasi yang profesional, halus, dan terstruktur tanpa memerlukan perangkat lunak animasi yang rumit.
+        </p>
+        <p>
+          Melalui bahan ajar yang dibagi menjadi beberapa bagian visual (<i>part</i>), simulasi langkah demi langkah, kartu kilas (<i>flashcard</i>), serta latihan soal evaluasi, peserta didik diharapkan mampu mempraktikkan pembuatan efek kelopak bunga dan logo berputar secara mandiri.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Tujuan Pembelajaran</h2>
+        <p>
+          Setelah mempelajari seluruh materi dan menyelesaikan simulasi pada media pembelajaran ini, peserta didik diharapkan mampu mencapai tujuan berikut:
+        </p>
+        <div class="abcd-grid">
+          <div class="abcd-item">
+            <div class="abcd-label">A — Audience (Peserta Didik)</div>
+            <div>Peserta didik kelas XI MAN pada mata pelajaran Perkantoran.</div>
+          </div>
+          <div class="abcd-item">
+            <div class="abcd-label">B — Behavior (Perilaku)</div>
+            <div>Membuat animasi kelopak bunga simetris menggunakan fitur <i>Merge Shapes (Intersect)</i>, mengatur transparansi warna, menyisipkan logo menggunakan <i>Picture fill</i>, dan menerapkan transisi <i>Morph</i> antar dua <i>slide</i> hasil duplikasi.</div>
+          </div>
+          <div class="abcd-item">
+            <div class="abcd-label">C — Condition (Kondisi)</div>
+            <div>Melalui panduan visual bertahap, simulasi interaktif, serta perangkat lunak Microsoft PowerPoint (versi 2019 atau Microsoft 365).</div>
+          </div>
+          <div class="abcd-item">
+            <div class="abcd-label">D — Degree (Tingkat Keberhasilan)</div>
+            <div>Dengan pergerakan transisi yang halus, proporsi bentuk yang rapi, dan urutan langkah kerja yang tepat secara mandiri.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Alur Penggunaan Media</h2>
+        <ol class="flow-list">
+          <li>
+            <span class="flow-num">1</span>
+            <div><strong>Membaca Halaman Sampul, Kata Pengantar, dan Tujuan:</strong> Memahami ruang lingkup materi serta capaian pembelajaran yang harus dikuasai.</div>
+          </li>
+          <li>
+            <span class="flow-num">2</span>
+            <div><strong>Mempelajari Materi per <i>Part</i> dan Simulasi:</strong> Memahami langkah pembuatan kelopak bunga, pemasangan logo, penerapan transisi <i>Morph</i>, dan mencoba simulasi hasil akhir.</div>
+          </li>
+          <li>
+            <span class="flow-num">3</span>
+            <div><strong>Berlatih Menggunakan <i>Flashcard</i> 3D:</strong> Menguji ingatan mengenai fungsi menu dan ikon PowerPoint melalui kartu bolak-balik.</div>
+          </li>
+          <li>
+            <span class="flow-num">4</span>
+            <div><strong>Mengerjakan Asesmen <i>Morph</i>:</strong> Mengisi identitas (nama dan kelas) lalu menjawab 12 soal pilihan ganda untuk mengukur pemahaman.</div>
+          </li>
+          <li>
+            <span class="flow-num">5</span>
+            <div><strong>Mengirimkan Nilai Otomatis ke Guru:</strong> Setelah selesai mengerjakan, nilai akan otomatis dikirimkan ke rekap nilai guru.</div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>Pilih Tahap</h2>
+        <p class="muted">Silakan pilih menu di bawah ini secara berurutan untuk memulai kegiatan belajar:</p>
+
+        <div class="stage-menu-vertical">
+          <button class="stage-btn-vertical" onclick="showView('view-materi')">
+            <div>
+              <div class="stage-title">Materi Transisi <i>Morph</i> dan Simulasi</div>
+              <div class="stage-desc">Penjelasan materi dalam 4 <i>part</i> visual beserta simulasi animasi hasil akhir</div>
+            </div>
+            <span style="color: var(--accent-cyan); font-weight: 700;">Buka &rarr;</span>
+          </button>
+
+          <button class="stage-btn-vertical" onclick="showView('view-flashcard')">
+            <div>
+              <div class="stage-title"><i>Flashcard</i> 3D Interaktif</div>
+              <div class="stage-desc">Latihan pengenalan konsep dan fungsi fitur PowerPoint dengan simbol visual</div>
+            </div>
+            <span style="color: var(--accent-cyan); font-weight: 700;">Buka &rarr;</span>
+          </button>
+
+          <button class="stage-btn-vertical" onclick="showView('view-asesmen')">
+            <div>
+              <div class="stage-title">Asesmen <i>Morph</i></div>
+              <div class="stage-desc">12 soal evaluasi pilihan ganda dengan pengiriman nilai otomatis</div>
+            </div>
+            <span style="color: var(--accent-cyan); font-weight: 700;">Buka &rarr;</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Profil Pengembang dan Daftar Pustaka</h2>
+        <h3>Profil Pengembang</h3>
+        <p class="muted">Jurusan: Teknologi Pendidikan</p>
+
+        <h4 style="margin-bottom: 8px; color: var(--accent-amber);">Dosen Pengampu</h4>
+        <div class="lecturer-grid">
+          <div class="lecturer-card">
+            <div class="lecturer-badge">Dosen Pengampu 1</div>
+            <img src="DOSEN_1.jpeg" alt="QOMARIO, S.Pd., M.Pd" class="team-photo" onerror="this.onerror=null;this.src='DOSEN_1.jpg';" />
+            <div class="team-name">QOMARIO, S.Pd., M.Pd</div>
+            <div class="team-nim">NIP: 198903262023211022</div>
+          </div>
+
+          <div class="lecturer-card">
+            <div class="lecturer-badge">Dosen Pengampu 2</div>
+            <img src="DOSEN_2.jpeg" alt="LAZARO KUMALA DEWI, S.Pd., M.Pd" class="team-photo" onerror="this.onerror=null;this.src='DOSEN_2.jpg';" />
+            <div class="team-name">LAZARO KUMALA DEWI, S.Pd., M.Pd</div>
+            <div class="team-nim">NIP: 199612292024062001</div>
+          </div>
+        </div>
+
+        <h4 style="margin-bottom: 8px; color: var(--accent-amber);">Mahasiswa Pengembang</h4>
+        <div class="team-grid">
+          <div class="team-card">
+            <img src="DIVALUNA RAMADHANI PUTRI ZURAIDA.jpeg" alt="Divaluna Ramadhani Putri Zuraida" class="team-photo" />
+            <div class="team-name">Divaluna Ramadhani Putri Zuraida</div>
+            <div class="team-nim">NIM: 2610130220010</div>
+          </div>
+
+          <div class="team-card">
+            <img src="AYLA DESTIANA ADELIA.jpeg" alt="Ayla Destiana Adelia" class="team-photo" />
+            <div class="team-name">Ayla Destiana Adelia</div>
+            <div class="team-nim">NIM: 2610130120002</div>
+          </div>
+
+          <div class="team-card">
+            <img src="AHMAD JAKI AUFA.jpeg" alt="Ahmad Jaki Aufa" class="team-photo" />
+            <div class="team-name">Ahmad Jaki Aufa</div>
+            <div class="team-nim">NIM: 2610130210005</div>
+          </div>
+
+          <div class="team-card">
+            <img src="RUSYIDA MARDIANA.jpeg" alt="Rusyida Mardiana" class="team-photo" />
+            <div class="team-name">Rusyida Mardiana</div>
+            <div class="team-nim">NIM: 2610130220006</div>
+          </div>
+
+          <div class="team-card">
+            <img src="M. RIFQI NUR RAMADHANI.jpeg" alt="M. Rifqi Nur Ramadhani" class="team-photo" />
+            <div class="team-name">M. Rifqi Nur Ramadhani</div>
+            <div class="team-nim">NIM: 2610130310003</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 20px;">Daftar Pustaka</h3>
+        <ul style="padding-left: 20px; color: var(--text-muted);">
+          <li>Microsoft Support. (2024). <i>Use the Morph transition in PowerPoint</i>. Diakses dari dokumentasi resmi Microsoft Office.</li>
+          <li>Microsoft Support. (2024). <i>Combine shapes to create a custom shape (Merge Shapes)</i>. Diakses dari dokumentasi resmi Microsoft Office.</li>
+          <li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2022). <i>Buku Panduan Guru dan Murid Perkantoran</i>. Jakarta: Pusat Perbukuan.</li>
+          <li>Pahit Ngoding. (2026, 26 Maret). <i>Tutorial Transition Morph Logo PPT #perkantoran #tutorial #microsoftpowerpoint</i>. YouTube. <a href="https://youtu.be/EYirztZlE-s" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan);">https://youtu.be/EYirztZlE-s</a></li>
+        </ul>
+
+        <div class="nav-footer">
+          <button class="btn btn-secondary" onclick="showView('view-cover')">Ke Halaman Utama</button>
+          <button class="btn btn-primary" onclick="showView('view-materi')">Lanjut ke Materi &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-materi" class="section-view">
+      <div class="card">
+        <h2>Materi Transisi <i>Morph</i> di PowerPoint</h2>
+        <p class="muted">Pilih setiap bagian (<i>part</i>) di bawah ini untuk mempelajari langkah pembuatan secara visual dan sistematis.</p>
+
+        <div class="part-tabs">
+          <button class="part-tab active" onclick="openPart(0)"><i>Part</i> 1: Membuat Kelopak Bunga</button>
+          <button class="part-tab" onclick="openPart(1)"><i>Part</i> 2: Memasang Logo Tengah</button>
+          <button class="part-tab" onclick="openPart(2)"><i>Part</i> 3: Mengatur Transisi <i>Morph</i></button>
+          <button class="part-tab" onclick="openPart(3)"><i>Part</i> 4: Simulasi dan Tips Penting</button>
+        </div>
+
+        <div class="part-panel active" id="part-0">
+          <h3>A. Membuat Bunga dari Bentuk Dasar (<i>Merge Shapes</i>)</h3>
+          <div class="visual-box">
+            <svg width="320" height="120" viewBox="0 0 320 120">
+              <circle cx="52" cy="60" r="34" fill="rgba(56,189,248,0.25)" stroke="#38bdf8" stroke-width="2"/>
+              <circle cx="78" cy="60" r="34" fill="rgba(129,140,248,0.25)" stroke="#818cf8" stroke-width="2"/>
+              <text x="65" y="110" fill="#94a3b8" font-size="11" text-anchor="middle">1. Dua Oval Tumpang Tindih</text>
+              <path d="M124 60H148M148 60L142 54M148 60L142 66" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+              <path d="M175 28 C190 45, 190 75, 175 92 C160 75, 160 45, 175 28 Z" fill="rgba(255,255,255,0.65)" stroke="#38bdf8" stroke-width="2"/>
+              <text x="175" y="110" fill="#94a3b8" font-size="11" text-anchor="middle">2. Hasil Intersect</text>
+              <path d="M206 60H230M230 60L224 54M230 60L224 66" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+              <g transform="translate(272,60)">
+                <ellipse rx="7" ry="26" fill="rgba(255,255,255,0.45)" stroke="#38bdf8" stroke-width="1.2"/>
+                <ellipse rx="7" ry="26" transform="rotate(45)" fill="rgba(255,255,255,0.45)" stroke="#38bdf8" stroke-width="1.2"/>
+                <ellipse rx="7" ry="26" transform="rotate(90)" fill="rgba(255,255,255,0.45)" stroke="#38bdf8" stroke-width="1.2"/>
+                <ellipse rx="7" ry="26" transform="rotate(135)" fill="rgba(255,255,255,0.45)" stroke="#38bdf8" stroke-width="1.2"/>
+              </g>
+              <text x="272" y="110" fill="#94a3b8" font-size="11" text-anchor="middle">3. Delapan Kelopak</text>
+            </svg>
+            <div class="visual-caption">Ilustrasi proses pemotongan dua lingkaran menjadi kelopak simetris delapan sisi.</div>
+          </div>
+
+          <ol class="step-ol">
+            <li>Buat <i>slide</i> baru dan masukkan gambar latar belakang bertema luar angkasa melalui menu <i>Insert</i> lalu pilih <i>Pictures</i>.</li>
+            <li>Gambar sebuah lingkaran melalui menu <i>Insert</i>, pilih <i>Shapes</i>, lalu pilih <i>Oval</i> sambil menahan tombol <strong>Shift</strong> pada papan ketik agar lingkaran terbentuk proporsional.</li>
+            <li>Duplikat lingkaran tersebut (tekan <strong>Ctrl + D</strong>), kemudian geser posisinya sehingga kedua lingkaran saling tumpang tindih pada bagian tengah.</li>
+            <li>Seleksi kedua lingkaran tersebut secara bersamaan, buka tab <i>Shape Format</i>, klik <i>Merge Shapes</i>, lalu pilih <i>Intersect</i> untuk memperoleh satu bentuk kelopak lancip.</li>
+            <li>Duplikat kelopak tersebut, putar sebesar 90 derajat, dan susun hingga membentuk empat kelopak. Ulangi proses duplikasi dan pemutaran 45 derajat hingga terbentuk delapan kelopak yang simetris.</li>
+            <li>Buka panel <i>Format Shape</i>, pilih jenis isian putih (<i>Solid fill</i>), kemudian naikkan persentase transparansi (<i>Transparency</i>) agar kelopak tampak tembus pandang dan elegan.</li>
+          </ol>
+        </div>
+
+        <div class="part-panel" id="part-1">
+          <h3>B. Memasang Logo di Pusat Bunga</h3>
+          <div class="visual-box">
+            <svg width="260" height="125" viewBox="0 0 260 125">
+              <g transform="translate(130,62)">
+                <ellipse rx="10" ry="44" fill="rgba(255,255,255,0.3)" stroke="#38bdf8" stroke-width="1.2"/>
+                <ellipse rx="10" ry="44" transform="rotate(45)" fill="rgba(255,255,255,0.3)" stroke="#38bdf8" stroke-width="1.2"/>
+                <ellipse rx="10" ry="44" transform="rotate(90)" fill="rgba(255,255,255,0.3)" stroke="#38bdf8" stroke-width="1.2"/>
+                <ellipse rx="10" ry="44" transform="rotate(135)" fill="rgba(255,255,255,0.3)" stroke="#38bdf8" stroke-width="1.2"/>
+                <circle r="20" fill="#ffffff" stroke="#fbbf24" stroke-width="2.5"/>
+                <circle r="11" fill="#0f172a"/>
+                <polygon points="0,-7 6,4 -6,4" fill="#38bdf8"/>
+              </g>
+            </svg>
+            <div class="visual-caption">Lingkaran pusat diisi menggunakan fitur <i>Picture fill</i> agar logo terpotong bulat rapi.</div>
+          </div>
+
+          <ol class="step-ol">
+            <li>Tambahkan satu lingkaran kecil baru melalui <i>Insert</i> lalu pilih <i>Shapes</i> dan <i>Oval</i> (tahan tombol <strong>Shift</strong>), kemudian letakkan tepat di pusat pertemuan delapan kelopak bunga.</li>
+            <li>Klik kanan pada lingkaran pusat tersebut dan pilih <i>Format Shape</i>.</li>
+            <li>Pada bagian <i>Fill</i>, pilih opsi <i>Picture or texture fill</i>, klik tombol <i>Insert</i>, lalu pilih berkas gambar logo yang ingin ditampilkan.</li>
+            <li>Hilangkan garis tepi lingkaran apabila diperlukan melalui menu <i>Shape Outline</i> lalu pilih <i>No Outline</i> agar tampilan menyatu dengan kelopak bunga.</li>
+          </ol>
+        </div>
+
+        <div class="part-panel" id="part-2">
+          <h3>C. Menerapkan Animasi Transisi <i>Morph</i></h3>
+          <div class="visual-box">
+            <svg width="320" height="115" viewBox="0 0 320 115">
+              <rect x="18" y="18" width="110" height="68" rx="8" fill="#162047" stroke="#38bdf8" stroke-width="2"/>
+              <circle cx="73" cy="52" r="14" fill="#fbbf24"/>
+              <text x="73" y="102" fill="#cbd5e1" font-size="11" text-anchor="middle">Slide 1 (Posisi Awal)</text>
+              <path d="M140 52H178M178 52L171 46M178 52L171 58" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
+              <text x="159" y="42" fill="#34d399" font-size="10" font-weight="bold" text-anchor="middle">MORPH</text>
+              <rect x="190" y="18" width="110" height="68" rx="8" fill="#162047" stroke="#34d399" stroke-width="2"/>
+              <circle cx="245" cy="52" r="22" fill="#fbbf24"/>
+              <text x="245" y="102" fill="#cbd5e1" font-size="11" text-anchor="middle">Slide 2 (Diperbesar &amp; Diputar)</text>
+            </svg>
+            <div class="visual-caption">Transisi <i>Morph</i> membaca perubahan ukuran, rotasi, dan posisi objek dari <i>Slide</i> 1 ke <i>Slide</i> 2.</div>
+          </div>
+
+          <ol class="step-ol">
+            <li>Klik kanan pada panel gambar kecil (<i>thumbnail</i>) <i>Slide</i> 1 di sisi kiri layar, lalu pilih <i>Duplicate Slide</i>.</li>
+            <li>Buka <i>Slide</i> 2 hasil duplikasi tersebut. Ubah ukuran bunga dan logo (misalnya diperbesar atau diperkecil) serta putar sudut rotasinya sebesar 90 derajat.</li>
+            <li>Pastikan <i>Slide</i> 2 sedang aktif, buka tab <i>Transitions</i> pada pita menu atas, kemudian klik jenis transisi <strong>Morph</strong>.</li>
+            <li>Atur durasi animasi pada kotak <i>Duration</i> (misalnya 1,50 detik), lalu tekan tombol <i>Preview</i> atau jalankan mode <i>Slide Show</i> (tombol <strong>F5</strong>) untuk melihat hasil pergerakan yang halus.</li>
+          </ol>
+        </div>
+
+        <div class="part-panel" id="part-3">
+          <h3>D. Simulasi Hasil Jadi dan Indikator Keberhasilan</h3>
+          <div class="sim-stage" id="simStage">
+            <div class="sim-slide-badge" id="simSlideLabel">Slide 1: Keadaan Awal</div>
+            <div class="sim-morph-group" id="simMorphGroup">
+              <svg width="180" height="180" viewBox="0 0 180 180">
+                <g transform="translate(90,90)">
+                  <ellipse rx="14" ry="68" fill="rgba(255,255,255,0.28)" stroke="#38bdf8" stroke-width="1.5"/>
+                  <ellipse rx="14" ry="68" transform="rotate(45)" fill="rgba(255,255,255,0.28)" stroke="#38bdf8" stroke-width="1.5"/>
+                  <ellipse rx="14" ry="68" transform="rotate(90)" fill="rgba(255,255,255,0.28)" stroke="#38bdf8" stroke-width="1.5"/>
+                  <ellipse rx="14" ry="68" transform="rotate(135)" fill="rgba(255,255,255,0.28)" stroke="#38bdf8" stroke-width="1.5"/>
+                  <circle r="30" fill="#ffffff" stroke="#fbbf24" stroke-width="3"/>
+                  <circle r="21" fill="#0f172a"/>
+                  <polygon points="0,-12 10,7 -10,7" fill="#38bdf8"/>
+                </g>
+              </svg>
+            </div>
+            <div class="sim-text-overlay" id="simTextOverlay">
+              <span style="background: rgba(6,9,24,0.78); padding: 5px 12px; border-radius: 8px; font-size: 0.86rem; color: #f8fafc;">
+                Klik tombol <strong>Jalankan Transisi Morph</strong> untuk melihat animasi ke Slide 2
+              </span>
+            </div>
+          </div>
+
+          <div class="sim-controls">
+            <button class="btn btn-primary" onclick="runMorphSim()">Jalankan Transisi <i>Morph</i> (Ke Slide 2)</button>
+            <button class="btn btn-secondary" onclick="resetMorphSim()">Ulangi dari Slide 1</button>
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn btn-secondary" onclick="showView('view-intro')">&larr; Kembali ke Tujuan dan Pilih Tahap</button>
+          <button class="btn btn-primary" onclick="showView('view-flashcard')">Lanjut ke <i>Flashcard</i> 3D &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-flashcard" class="section-view">
+      <div class="card">
+        <h2><i>Flashcard</i> 3D Interaktif</h2>
+        <div style="text-align: center; font-weight: 700; color: var(--accent-amber); margin-top: 8px;" id="fcCounter">Kartu 1 dari 6</div>
+        <div class="flashcard-wrapper">
+          <div class="flashcard" id="flashcardBox" onclick="flipCard()">
+            <div class="flashcard-face">
+              <div class="fc-symbol" id="fcIconFront"></div>
+              <div style="font-size: 0.8rem; color: var(--accent-cyan); font-weight: 700; margin-bottom: 6px;">PERTANYAAN (KLIK KARTU UNTUK MEMBALIK)</div>
+              <div style="font-size: 1.12rem; font-weight: 700;" id="fcQuestionText"></div>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <div class="fc-symbol" id="fcIconBack"></div>
+              <div style="font-size: 0.8rem; color: var(--accent-emerald); font-weight: 700; margin-bottom: 6px;">JAWABAN</div>
+              <div style="font-size: 1.02rem;" id="fcAnswerText"></div>
+            </div>
+          </div>
+        </div>
+        <div class="sim-controls">
+          <button class="btn btn-secondary" onclick="prevCard()">&larr; Kartu Sebelumnya</button>
+          <button class="btn btn-primary" onclick="flipCard()">Balik Kartu</button>
+          <button class="btn btn-secondary" onclick="nextCard()">Kartu Berikutnya &rarr;</button>
+        </div>
+        <div class="nav-footer">
+          <button class="btn btn-secondary" onclick="showView('view-materi')">&larr; Kembali ke Materi</button>
+          <button class="btn btn-primary" onclick="showView('view-asesmen')">Lanjut ke Asesmen <i>Morph</i> &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-asesmen" class="section-view">
+      <div class="card">
+        <h2>Asesmen <i>Morph</i></h2>
+        <div id="studentIdentityForm" style="margin-top: 16px;">
+          <label style="display: block; font-weight: 700; margin-bottom: 6px;">Nama Lengkap Murid:</label>
+          <input type="text" id="inputStudentName" class="input-field" placeholder="Contoh: Budi Santoso" />
+          <label style="display: block; font-weight: 700; margin-bottom: 6px;">Kelas:</label>
+          <input type="text" id="inputStudentClass" class="input-field" placeholder="Ketik kelas Anda, contoh: XI-1 atau XI MIPA 2" />
+          <button class="btn btn-primary" onclick="startQuiz()">Mulai Mengerjakan Soal</button>
+        </div>
+
+        <div id="quizContainer" style="display: none; margin-top: 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 10px 14px; background: var(--bg-card-alt); border-radius: 10px;">
+            <span id="quizProgressText" style="font-weight: 700; color: var(--accent-cyan);">Soal 1 dari 12</span>
+            <span id="quizStudentTag" class="muted" style="font-size: 0.88rem;"></span>
+          </div>
+          <div id="quizQuestionText" style="font-size: 1.08rem; font-weight: 600; margin-bottom: 14px;"></div>
+          <div id="quizOptionsContainer"></div>
+          <div class="sim-controls" style="justify-content: space-between; margin-top: 16px;">
+            <button class="btn btn-secondary" id="btnPrevQuiz" onclick="prevQuestion()">&larr; Soal Sebelumnya</button>
+            <button class="btn btn-primary" id="btnNextQuiz" onclick="nextQuestion()">Soal Berikutnya &rarr;</button>
+          </div>
+        </div>
+
+        <div id="quizResultBox" style="display: none; text-align: center; padding: 20px 10px;">
+          <div style="font-size: 0.9rem; color: var(--accent-amber); font-weight: 700;">HASIL EVALUASI PEMBELAJARAN</div>
+          <div id="finalScoreNumber" style="font-size: 3.2rem; font-weight: 800; color: var(--accent-emerald); margin: 8px 0;">0</div>
+          <p id="finalScoreSummary"></p>
+          <p id="sendStatusText" class="muted" style="font-size: 0.9rem;">Mengirimkan nilai ke rekap guru...</p>
+          <div class="sim-controls" style="margin-top: 16px;">
+            <button class="btn btn-secondary" onclick="resetQuiz()">Ulangi Asesmen</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyqB5RkxWNxUGFQNdZ1ExLsB7yCwwVE68DT5m-qpFnHRF8leTxpGIrTuW4EGcjyOYSVmg/exec';
+
+    function showView(viewId) {
+      document.querySelectorAll('.section-view').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById(viewId);
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openPart(index) {
+      const tabs = document.querySelectorAll('.part-tab');
+      const panels = document.querySelectorAll('.part-panel');
+      tabs.forEach((t, i) => t.classList.toggle('active', i === index));
+      panels.forEach((p, i) => p.classList.toggle('active', i === index));
+    }
+
+    function runMorphSim() {
+      document.getElementById('simMorphGroup').classList.add('slide-2-state');
+      document.getElementById('simSlideLabel').textContent = 'Slide 2: Transisi Morph Aktif (Memperbesar & Memutar 90°)';
+      document.getElementById('simTextOverlay').innerHTML = '<span style="background: rgba(16,185,129,0.22); border: 1px solid #34d399; padding: 5px 12px; border-radius: 8px; font-size: 0.86rem; color: #ecfdf5;">Animasi Morph berhasil dijalankan secara halus!</span>';
+    }
+
+    function resetMorphSim() {
+      document.getElementById('simMorphGroup').classList.remove('slide-2-state');
+      document.getElementById('simSlideLabel').textContent = 'Slide 1: Keadaan Awal';
+      document.getElementById('simTextOverlay').innerHTML = '<span style="background: rgba(6,9,24,0.78); padding: 5px 12px; border-radius: 8px; font-size: 0.86rem; color: #f8fafc;">Klik tombol <strong>Jalankan Transisi Morph</strong> untuk melihat animasi ke Slide 2</span>';
+    }
+
+    const flashcardsData = [
+      { question: 'Tombol papan ketik apa yang harus ditahan saat menggambar bentuk Oval agar menghasilkan lingkaran sempurna?', answer: 'Tombol Shift.', svg: '<svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="13" fill="none" stroke="#38bdf8" stroke-width="2.5"/></svg>' },
+      { question: 'Fitur Merge Shapes manakah yang mengambil bagian irisan tengah dua lingkaran?', answer: 'Fitur Intersect.', svg: '<svg width="36" height="36" viewBox="0 0 36 36"><circle cx="14" cy="18" r="9" fill="rgba(56,189,248,0.25)" stroke="#38bdf8" stroke-width="1.8"/></svg>' },
+      { question: 'Pengaturan apa agar kelopak putih tampak tembus pandang?', answer: 'Transparency pada Solid fill.', svg: '<svg width="36" height="36" viewBox="0 0 36 36"><rect x="7" y="7" width="14" height="14" rx="3" fill="#ffffff"/></svg>' },
+      { question: 'Fitur pengisian untuk logo di lingkaran pusat?', answer: 'Picture or texture fill.', svg: '<svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="13" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/></svg>' },
+      { question: 'Mengapa Slide 2 harus pakai Duplicate Slide?', answer: 'Agar Morph mengenali objek yang sama.', svg: '<svg width="36" height="36" viewBox="0 0 36 36"><rect x="6" y="8" width="16" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="1.8"/></svg>' },
+      { question: 'Tab menu transisi Morph dan versi minimal?', answer: 'Tab Transitions; PowerPoint 2019 / 365.', svg: '<svg width="36" height="36" viewBox="0 0 36 36"><path d="M8 18H28" stroke="#34d399" stroke-width="2.5"/></svg>' }
+    ];
+
+    let currentCardIdx = 0;
+    function renderFlashcard() {
+      const item = flashcardsData[currentCardIdx];
+      document.getElementById('flashcardBox').classList.remove('flipped');
+      document.getElementById('fcCounter').textContent = `Kartu ${currentCardIdx + 1} dari ${flashcardsData.length}`;
+      document.getElementById('fcIconFront').innerHTML = item.svg;
+      document.getElementById('fcIconBack').innerHTML = item.svg;
+      document.getElementById('fcQuestionText').innerHTML = item.question;
+      document.getElementById('fcAnswerText').innerHTML = item.answer;
+    }
+    function flipCard() { document.getElementById('flashcardBox').classList.toggle('flipped'); }
+    function nextCard() { currentCardIdx = (currentCardIdx + 1) % flashcardsData.length; renderFlashcard(); }
+    function prevCard() { currentCardIdx = (currentCardIdx - 1 + flashcardsData.length) % flashcardsData.length; renderFlashcard(); }
+
+    const quizQuestions = [
+      { q: '1. Fungsi utama transisi <i>Morph</i>, kecuali ....', options: ['a. skala', 'b. rotasi', 'c. posisi', 'd. ganti OS'], correct: 3 },
+      { q: '2. Tombol saat menggambar lingkaran proporsional?', options: ['a. Shift', 'b. Esc', 'c. Backspace', 'd. CapsLock'], correct: 0 },
+      { q: '3. Merge Shapes untuk irisan tengah dua lingkaran?', options: ['a. Union', 'b. Intersect', 'c. Subtract', 'd. Fragment'], correct: 1 },
+      { q: '4. Sudut rotasi untuk 4 kelopak simetris?', options: ['a. 15°', 'b. 30°', 'c. 90°', 'd. 180°'], correct: 2 },
+      { q: '5. Membuat kelopak putih tembus pandang?', options: ['a. Transparency', 'b. Brightness', 'c. Delete', 'd. Bold'], correct: 0 },
+      { q: '6. Mengisi lingkaran pusat dengan logo?', options: ['a. No fill', 'b. Pattern', 'c. Picture or texture fill', 'd. Gradient'], correct: 2 },
+      { q: '7. Cara membuat Slide 2 untuk Morph?', options: ['a. Blank slide', 'b. Duplicate Slide', 'c. File baru', 'd. Hapus objek'], correct: 1 },
+      { q: '8. Tab menu transisi Morph?', options: ['a. Transitions', 'b. Review', 'c. References', 'd. Mailings'], correct: 0 },
+      { q: '9. Shortcut menggandakan objek?', options: ['a. Ctrl+P', 'b. Ctrl+D', 'c. Ctrl+Z', 'd. Ctrl+F'], correct: 1 },
+      { q: '10. Tombol Slide Show dari awal?', options: ['a. F1', 'b. F2', 'c. F5', 'd. F12'], correct: 2 },
+      { q: '11. Versi PowerPoint dengan Morph?', options: ['a. 2003', 'b. 2007', 'c. 2010', 'd. 2019 / 365'], correct: 3 },
+      { q: '12. Indikator Morph berhasil?', options: ['a. Menghilang', 'b. Membesar & berputar mulus', 'c. Terpotong acak', 'd. Berkedip kasar'], correct: 1 }
+    ];
+
+    let studentName = '', studentClass = '', currentQuizIdx = 0;
+    let userAnswers = new Array(quizQuestions.length).fill(null);
+
+    function startQuiz() {
+      studentName = document.getElementById('inputStudentName').value.trim();
+      studentClass = document.getElementById('inputStudentClass').value.trim();
+      if (!studentName || !studentClass) return alert('Isi Nama dan Kelas terlebih dahulu.');
+      currentQuizIdx = 0;
+      userAnswers = new Array(quizQuestions.length).fill(null);
+      document.getElementById('studentIdentityForm').style.display = 'none';
+      document.getElementById('quizResultBox').style.display = 'none';
+      document.getElementById('quizContainer').style.display = 'block';
+      document.getElementById('quizStudentTag').textContent = `${studentName} (${studentClass})`;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = quizQuestions[currentQuizIdx];
+      document.getElementById('quizProgressText').textContent = `Soal ${currentQuizIdx + 1} dari ${quizQuestions.length}`;
+      document.getElementById('quizQuestionText').innerHTML = item.q;
+      const box = document.getElementById('quizOptionsContainer');
+      box.innerHTML = '';
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option' + (userAnswers[currentQuizIdx] === idx ? ' selected' : '');
+        btn.innerHTML = opt;
+        btn.onclick = () => { userAnswers[currentQuizIdx] = idx; renderQuestion(); };
+        box.appendChild(btn);
+      });
+      document.getElementById('btnPrevQuiz').style.visibility = currentQuizIdx === 0 ? 'hidden' : 'visible';
+      document.getElementById('btnNextQuiz').textContent = currentQuizIdx === quizQuestions.length - 1 ? 'Selesai dan Kirim Nilai' : 'Soal Berikutnya →';
+    }
+
+    function prevQuestion() { if (currentQuizIdx > 0) { currentQuizIdx--; renderQuestion(); } }
+    function nextQuestion() {
+      if (userAnswers[currentQuizIdx] === null) return alert('Pilih jawaban terlebih dahulu.');
+      if (currentQuizIdx < quizQuestions.length - 1) { currentQuizIdx++; renderQuestion(); }
+      else finishQuiz();
+    }
+
+    function finishQuiz() {
+      let correctCount = 0;
+      quizQuestions.forEach((q, i) => { if (userAnswers[i] === q.correct) correctCount++; });
+      const finalScore = Math.round((correctCount / quizQuestions.length) * 100);
+      const category = finalScore >= 85 ? 'Sangat Baik' : finalScore >= 75 ? 'Baik' : finalScore >= 60 ? 'Cukup' : 'Perlu Bimbingan';
+      const now = new Date();
+      const timestamp = now.toLocaleDateString('id-ID') + ' ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+      const entry = {
+        id: 'STU-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        name: studentName,
+        className: studentClass,
+        correct: correctCount,
+        total: quizQuestions.length,
+        score: finalScore,
+        category,
+        time: timestamp
+      };
+
+      document.getElementById('quizContainer').style.display = 'none';
+      document.getElementById('quizResultBox').style.display = 'block';
+      document.getElementById('finalScoreNumber').textContent = finalScore;
+      document.getElementById('finalScoreSummary').innerHTML = `<strong>${studentName}</strong> (${studentClass}) menjawab benar <strong>${correctCount}</strong> dari <strong>${quizQuestions.length}</strong> soal (${category}).`;
+
+      const statusEl = document.getElementById('sendStatusText');
+      statusEl.textContent = 'Mengirimkan nilai ke rekap guru...';
+
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(entry)
+      })
+      .then(() => { statusEl.style.color = '#34d399'; statusEl.textContent = 'Nilai berhasil dikirim dan tercatat di rekap guru.'; })
+      .catch(() => { statusEl.style.color = '#fbbf24'; statusEl.textContent = 'Terjadi kendala koneksi saat mengirim nilai.'; });
+    }
+
+    function resetQuiz() {
+      document.getElementById('quizResultBox').style.display = 'none';
+      document.getElementById('studentIdentityForm').style.display = 'block';
+    }
+
+    renderFlashcard();
+  </script>
+</body>
+</html>
