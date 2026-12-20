@@ -635,7 +635,7 @@
           </li>
           <li>
             <span class="flow-num">4</span>
-            <div><strong>Mengerjakan Asesmen <i>Morph</i>:</strong> Mengisi identitas (nama dan kelas) lalu menjawab 12 soal pilihan ganda untuk mengukur pemahaman.</div>
+            <div><strong>Mengerjakan Asesmen <i>Morph</i>:</strong> Mengisi identitas (nama dan kelas) lalu menjawab 20 soal pilihan ganda untuk mengukur pemahaman.</div>
           </li>
           <li>
             <span class="flow-num">5</span>
@@ -668,7 +668,7 @@
           <button class="stage-btn-vertical" onclick="showView('view-asesmen')">
             <div>
               <div class="stage-title">Asesmen <i>Morph</i></div>
-              <div class="stage-desc">12 soal evaluasi pilihan ganda dengan pengiriman nilai otomatis</div>
+              <div class="stage-desc">20 soal evaluasi pilihan ganda dengan pengiriman nilai otomatis</div>
             </div>
             <span style="color: var(--accent-cyan); font-weight: 700;">Buka &rarr;</span>
           </button>
@@ -930,7 +930,7 @@
 
         <div id="quizContainer" style="display: none; margin-top: 16px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 10px 14px; background: var(--bg-card-alt); border-radius: 10px;">
-            <span id="quizProgressText" style="font-weight: 700; color: var(--accent-cyan);">Soal 1 dari 12</span>
+            <span id="quizProgressText" style="font-weight: 700; color: var(--accent-cyan);">Soal 1 dari 20</span>
             <span id="quizStudentTag" class="muted" style="font-size: 0.88rem;"></span>
           </div>
           <div id="quizQuestionText" style="font-size: 1.08rem; font-weight: 600; margin-bottom: 14px;"></div>
@@ -1038,7 +1038,15 @@
       { q: '9. Shortcut menggandakan objek?', options: ['a. Ctrl+P', 'b. Ctrl+D', 'c. Ctrl+Z', 'd. Ctrl+F'], correct: 1 },
       { q: '10. Tombol Slide Show dari awal?', options: ['a. F1', 'b. F2', 'c. F5', 'd. F12'], correct: 2 },
       { q: '11. Versi <i>PowerPoint</i> dengan Morph?', options: ['a. 2003', 'b. 2007', 'c. 2010', 'd. 2019 / 365'], correct: 3 },
-      { q: '12. Indikator Morph berhasil?', options: ['a. Menghilang', 'b. Membesar & berputar mulus', 'c. Terpotong acak', 'd. Berkedip kasar'], correct: 1 }
+      { q: '12. Indikator Morph berhasil?', options: ['a. Menghilang', 'b. Membesar & berputar mulus', 'c. Terpotong acak', 'd. Berkedip kasar'], correct: 1 },
+      { q: '13. Saat menggambar maupun memperbesar atau memperkecil bentuk lingkaran (<i>Oval</i>) agar tetap bulat sempurna dan tidak lonjong, tombol pada papan ketik yang wajib ditahan sambil menarik kursor adalah …', options: ['a. Alt', 'b. Shift', 'c. Tab', 'd. Spacebar'], correct: 1 },
+      { q: '14. Pada fitur <i>Merge Shapes</i>, opsi yang digunakan untuk mengambil bagian irisan dari dua lingkaran yang saling tumpang tindih sehingga terbentuk satu kelopak bunga lancip adalah …', options: ['a. Union', 'b. Combine', 'c. Intersect', 'd. Subtract'], correct: 2 },
+      { q: '15. Untuk membuat empat kelopak awal dari bentuk kelopak yang sudah jadi menjadi simetris, lalu menggandakannya lagi hingga terbentuk delapan kelopak yang rapi, sudut rotasi yang digunakan berturut-turut adalah …', options: ['a. 90 derajat lalu 45 derajat', 'b. 45 derajat lalu 180 derajat', 'c. 60 derajat lalu 30 derajat', 'd. 120 derajat lalu 60 derajat'], correct: 0 },
+      { q: '16. Di dalam tutorial video, fungsi perintah <i>Group</i> (klik kanan &rarr; <i>Group</i>) setelah kelopak bunga selesai disusun adalah …', options: ['a. menghapus garis tepi luar secara otomatis', 'b. menyatukan beberapa objek kelopak menjadi satu kesatuan agar mudah diputar dan diubah ukurannya bersamaan', 'c. mengubah format gambar menjadi transparan secara otomatis', 'd. mengaktifkan efek transisi <i>Morph</i> tanpa perlu duplikasi <i>slide</i>'], correct: 1 },
+      { q: '17. Agar kelopak bunga tampak tembus pandang dan elegan sehingga menyatu dengan gambar latar belakang (<i>background</i>), pengaturan yang diubah di panel <i>Format Shape</i> adalah …', options: ['a. <i>Shape Outline</i> &rarr; <i>Weight</i>', 'b. <i>Solid fill</i> &rarr; <i>Transparency</i>', 'c. <i>Shadow</i> &rarr; <i>Blur</i>', 'd. <i>Text Options</i> &rarr; <i>Glow</i>'], correct: 1 },
+      { q: '18. Fitur isian (<i>Fill</i>) pada <i>Format Shape</i> yang digunakan untuk memasukkan berkas gambar logo langsung ke dalam lingkaran kecil di pusat bunga agar terpotong bulat rapi adalah …', options: ['a. <i>Gradient fill</i>', 'b. <i>Pattern fill</i>', 'c. <i>Picture or texture fill</i>', 'd. <i>No fill</i>'], correct: 2 },
+      { q: '19. Agar lingkaran pusat dengan logo terlihat menyatu rapi dengan kelopak bunga tanpa ada garis pinggir yang mengganggu, pengaturan garis tepi yang harus dipilih adalah …', options: ['a. <i>Shape Outline</i> &rarr; <i>No Outline</i>', 'b. <i>Shape Effects</i> &rarr; <i>Soft Edges</i>', 'c. <i>Shape Fill</i> &rarr; <i>More Fill Colors</i>', 'd. <i>Arrange</i> &rarr; <i>Send to Back</i>'], correct: 0 },
+      { q: '20. Pada pembuatan efek animasi <i>Morph</i>, <i>Slide</i> 2 wajib dibuat melalui perintah <i>Duplicate Slide</i> (bukan membuat <i>slide</i> baru dari awal) karena transisi <i>Morph</i> hanya dapat …', options: ['a. bekerja apabila <i>slide</i> menggunakan gambar latar belakang yang sama', 'b. dijalankan pada <i>slide</i> yang bernomor genap', 'c. mengenali dan menganimasikan perubahan objek yang sama di antara dua <i>slide</i> berurutan', 'd. mengunci durasi animasi secara otomatis menjadi 1,50 detik'], correct: 2 }
     ];
 
     let studentName = '', studentClass = '', currentQuizIdx = 0;
