@@ -140,18 +140,6 @@
     p { margin-bottom: 12px; }
     .muted { color: var(--text-muted); }
 
-    .step-pill {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--accent-emerald);
-      background: rgba(52, 211, 153, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
     .cover-box {
       text-align: center;
       padding: 48px 24px;
@@ -655,7 +643,7 @@
         <div class="stage-menu-vertical">
           <button class="stage-btn-vertical" onclick="showView('view-materi')">
             <div>
-              <div class="stage-title">Tahap 1: Materi Transisi <i>Morph</i> dan Simulasi</div>
+              <div class="stage-title">Materi Transisi <i>Morph</i> dan Simulasi</div>
               <div class="stage-desc">Penjelasan materi dalam 4 bagian visual beserta simulasi animasi hasil akhir</div>
             </div>
             <span style="color: var(--accent-cyan); font-weight: 700;">Buka &rarr;</span>
@@ -663,7 +651,7 @@
 
           <button class="stage-btn-vertical" onclick="showView('view-flashcard')">
             <div>
-              <div class="stage-title">Tahap 2: <i>Flashcard</i> 3D Interaktif</div>
+              <div class="stage-title"><i>Flashcard</i> 3D Interaktif</div>
               <div class="stage-desc">Latihan pengenalan konsep dan fungsi fitur <i>PowerPoint</i> sebelum asesmen</div>
             </div>
             <span style="color: var(--accent-cyan); font-weight: 700;">Buka &rarr;</span>
@@ -671,7 +659,7 @@
 
           <button class="stage-btn-vertical" onclick="showView('view-asesmen')">
             <div>
-              <div class="stage-title">Tahap 3: Asesmen <i>Morph</i></div>
+              <div class="stage-title">Asesmen <i>Morph</i></div>
               <div class="stage-desc">12 soal evaluasi pilihan ganda dengan pengiriman nilai otomatis</div>
             </div>
             <span style="color: var(--accent-cyan); font-weight: 700;">Buka &rarr;</span>
@@ -742,7 +730,6 @@
 
     <section id="view-materi" class="section-view">
       <div class="card">
-        <div class="step-pill">Tahap 1 dari 3 • Materi &rarr; Flashcard 3D &rarr; Asesmen</div>
         <h2>Materi Transisi <i>Morph</i> di <i>PowerPoint</i></h2>
         <p class="muted">Pilih setiap bagian di bawah ini untuk mempelajari langkah pembuatan secara visual dan sistematis.</p>
 
@@ -876,14 +863,13 @@
 
         <div class="nav-footer">
           <button class="btn btn-secondary" onclick="showView('view-cover')">Ke Halaman Utama</button>
-          <button class="btn btn-primary" onclick="showView('view-flashcard')">Lanjut ke Tahap 2: <i>Flashcard</i> 3D &rarr;</button>
+          <button class="btn btn-primary" onclick="showView('view-flashcard')">Lanjut ke <i>Flashcard</i> 3D &rarr;</button>
         </div>
       </div>
     </section>
 
     <section id="view-flashcard" class="section-view">
       <div class="card">
-        <div class="step-pill">Tahap 2 dari 3 • Latihan Konsep Sebelum Asesmen</div>
         <h2><i>Flashcard</i> 3D Interaktif</h2>
         <p class="muted" id="fcProgressHint">Kartu dikunjungi: 1/6 • Balik kartu untuk melihat jawaban.</p>
         <div style="text-align: center; font-weight: 700; color: var(--accent-amber); margin-top: 8px;" id="fcCounter">Kartu 1 dari 6</div>
@@ -908,14 +894,13 @@
         </div>
         <div class="nav-footer">
           <button class="btn btn-secondary" onclick="showView('view-materi')">&larr; Kembali ke Materi</button>
-          <button class="btn btn-primary" id="btnToAsesmen" onclick="showView('view-asesmen')">Lanjut ke Tahap 3: Asesmen <i>Morph</i> &rarr;</button>
+          <button class="btn btn-primary" id="btnToAsesmen" onclick="showView('view-asesmen')">Lanjut ke Asesmen <i>Morph</i> &rarr;</button>
         </div>
       </div>
     </section>
 
     <section id="view-asesmen" class="section-view">
       <div class="card">
-        <div class="step-pill">Tahap 3 dari 3 • Evaluasi Akhir</div>
         <h2>Asesmen <i>Morph</i></h2>
         <div id="studentIdentityForm" style="margin-top: 16px;">
           <label style="display: block; font-weight: 700; margin-bottom: 6px;">Nama Lengkap Murid:</label>
