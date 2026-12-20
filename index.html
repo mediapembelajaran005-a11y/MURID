@@ -140,6 +140,18 @@
     p { margin-bottom: 12px; }
     .muted { color: var(--text-muted); }
 
+    .step-pill {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-emerald);
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
     .cover-box {
       text-align: center;
       padding: 48px 24px;
@@ -638,12 +650,12 @@
 
       <div class="card">
         <h2>Pilih Tahap</h2>
-        <p class="muted">Silakan pilih menu di bawah ini secara berurutan untuk memulai kegiatan belajar:</p>
+        <p class="muted">Mulai dari Materi, lanjutkan ke Flashcard 3D, lalu kerjakan Asesmen secara bertahap:</p>
 
         <div class="stage-menu-vertical">
           <button class="stage-btn-vertical" onclick="showView('view-materi')">
             <div>
-              <div class="stage-title">Materi Transisi <i>Morph</i> dan Simulasi</div>
+              <div class="stage-title">Tahap 1: Materi Transisi <i>Morph</i> dan Simulasi</div>
               <div class="stage-desc">Penjelasan materi dalam 4 bagian visual beserta simulasi animasi hasil akhir</div>
             </div>
             <span style="color: var(--accent-cyan); font-weight: 700;">Buka &rarr;</span>
@@ -651,18 +663,18 @@
 
           <button class="stage-btn-vertical" onclick="showView('view-flashcard')">
             <div>
-              <div class="stage-title"><i>Flashcard</i> 3D Interaktif</div>
-              <div class="stage-desc">Latihan pengenalan konsep dan fungsi fitur <i>PowerPoint</i> dengan simbol visual</div>
+              <div class="stage-title">Tahap 2: <i>Flashcard</i> 3D Interaktif</div>
+              <div class="stage-desc">Latihan pengenalan konsep dan fungsi fitur <i>PowerPoint</i> sebelum asesmen</div>
             </div>
             <span style="color: var(--accent-cyan); font-weight: 700;">Buka &rarr;</span>
           </button>
 
           <button class="stage-btn-vertical" onclick="showView('view-asesmen')">
             <div>
-              <div class="stage-title">Asesmen <i>Morph</i></div>
-              <div class="stage-desc">12 soal evaluasi pilihan ganda dengan pengiriman nilai otomatis</div>
+              <div class="stage-title">Tahap 3: Asesmen <i>Morph</i></div>
+              <div class="stage-desc">12 soal evaluasi pilihan ganda (terbuka setelah latihan Flashcard)</div>
             </div>
-            <span style="color: var(--accent-cyan); font-weight: 700;">Buka &rarr;</span>
+            <span style="color: var(--accent-amber); font-weight: 700;">Bertahap &rarr;</span>
           </button>
         </div>
       </div>
@@ -730,6 +742,7 @@
 
     <section id="view-materi" class="section-view">
       <div class="card">
+        <div class="step-pill">Tahap 1 dari 3 • Materi → Flashcard 3D → Asesmen</div>
         <h2>Materi Transisi <i>Morph</i> di <i>PowerPoint</i></h2>
         <p class="muted">Pilih setiap bagian di bawah ini untuk mempelajari langkah pembuatan secara visual dan sistematis.</p>
 
@@ -863,15 +876,16 @@
 
         <div class="nav-footer">
           <button class="btn btn-secondary" onclick="showView('view-intro')">&larr; Kembali ke Tujuan dan Pilih Tahap</button>
-          <button class="btn btn-primary" onclick="showView('view-flashcard')">Lanjut ke <i>Flashcard</i> 3D &rarr;</button>
-          <button class="btn btn-primary" onclick="showView('view-asesmen')">Lanjut ke Asesmen <i>Morph</i> &rarr;</button>
+          <button class="btn btn-primary" onclick="showView('view-flashcard')">Lanjut ke Tahap 2: <i>Flashcard</i> 3D &rarr;</button>
         </div>
       </div>
     </section>
 
     <section id="view-flashcard" class="section-view">
       <div class="card">
+        <div class="step-pill">Tahap 2 dari 3 • Latihan Konsep Sebelum Asesmen</div>
         <h2><i>Flashcard</i> 3D Interaktif</h2>
+        <p class="muted" id="fcGateHint">Balik dan telusuri kartu minimal 3 kartu (atau hingga selesai) untuk membuka tombol Asesmen.</p>
         <div style="text-align: center; font-weight: 700; color: var(--accent-amber); margin-top: 8px;" id="fcCounter">Kartu 1 dari 6</div>
         <div class="flashcard-wrapper">
           <div class="flashcard" id="flashcardBox" onclick="flipCard()">
@@ -894,13 +908,16 @@
         </div>
         <div class="nav-footer">
           <button class="btn btn-secondary" onclick="showView('view-materi')">&larr; Kembali ke Materi</button>
-          <button class="btn btn-primary" onclick="showView('view-asesmen')">Lanjut ke Asesmen <i>Morph</i> &rarr;</button>
+          <button class="btn btn-primary" id="btnToAsesmen" onclick="showView('view-asesmen')" disabled style="opacity: 0.55; cursor: not-allowed;">
+            Lanjut ke Tahap 3: Asesmen <i>Morph</i> &rarr;
+          </button>
         </div>
       </div>
     </section>
 
     <section id="view-asesmen" class="section-view">
       <div class="card">
+        <div class="step-pill">Tahap 3 dari 3 • Evaluasi Akhir</div>
         <h2>Asesmen <i>Morph</i></h2>
         <div id="studentIdentityForm" style="margin-top: 16px;">
           <label style="display: block; font-weight: 700; margin-bottom: 6px;">Nama Lengkap Murid:</label>
@@ -948,8 +965,36 @@
 
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyqB5RkxWNxUGFQNdZ1ExLsB7yCwwVE68DT5m-qpFnHRF8leTxpGIrTuW4EGcjyOYSVmg/exec';
+    const MIN_CARDS_FOR_ASSESSMENT = 3;
+    const seenFlashcards = new Set([0]);
+    let flashcardFlippedOnce = false;
+
+    function updateAssessmentGateUI() {
+      const btn = document.getElementById('btnToAsesmen');
+      const hint = document.getElementById('fcGateHint');
+      const unlocked = seenFlashcards.size >= MIN_CARDS_FOR_ASSESSMENT && flashcardFlippedOnce;
+
+      if (btn) {
+        btn.disabled = !unlocked;
+        btn.style.opacity = unlocked ? '1' : '0.55';
+        btn.style.cursor = unlocked ? 'pointer' : 'not-allowed';
+      }
+      if (hint) {
+        hint.textContent = unlocked
+          ? 'Latihan Flashcard terpenuhi. Anda sekarang dapat melanjutkan ke Asesmen Morph.'
+          : `Telusuri minimal ${MIN_CARDS_FOR_ASSESSMENT} kartu (${seenFlashcards.size}/${MIN_CARDS_FOR_ASSESSMENT}) dan balik minimal 1 kartu untuk membuka Asesmen.`;
+      }
+    }
 
     function showView(viewId) {
+      if (viewId === 'view-asesmen') {
+        const unlocked = seenFlashcards.size >= MIN_CARDS_FOR_ASSESSMENT && flashcardFlippedOnce;
+        if (!unlocked) {
+          alert('Selesaikan latihan Flashcard 3D terlebih dahulu sebelum mengerjakan Asesmen.');
+          viewId = 'view-flashcard';
+        }
+      }
+
       document.querySelectorAll('.section-view').forEach(sec => sec.classList.remove('active'));
       const target = document.getElementById(viewId);
       if (target) target.classList.add('active');
@@ -986,6 +1031,7 @@
 
     let currentCardIdx = 0;
     function renderFlashcard() {
+      seenFlashcards.add(currentCardIdx);
       const item = flashcardsData[currentCardIdx];
       document.getElementById('flashcardBox').classList.remove('flipped');
       document.getElementById('fcCounter').textContent = `Kartu ${currentCardIdx + 1} dari ${flashcardsData.length}`;
@@ -993,8 +1039,13 @@
       document.getElementById('fcIconBack').innerHTML = item.svg;
       document.getElementById('fcQuestionText').innerHTML = item.question;
       document.getElementById('fcAnswerText').innerHTML = item.answer;
+      updateAssessmentGateUI();
     }
-    function flipCard() { document.getElementById('flashcardBox').classList.toggle('flipped'); }
+    function flipCard() {
+      document.getElementById('flashcardBox').classList.toggle('flipped');
+      flashcardFlippedOnce = true;
+      updateAssessmentGateUI();
+    }
     function nextCard() { currentCardIdx = (currentCardIdx + 1) % flashcardsData.length; renderFlashcard(); }
     function prevCard() { currentCardIdx = (currentCardIdx - 1 + flashcardsData.length) % flashcardsData.length; renderFlashcard(); }
 
